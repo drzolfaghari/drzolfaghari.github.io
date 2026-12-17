@@ -53,7 +53,7 @@ export function Hero({ isDark, onSocialClick }) {
 
             {/* تیتر اصلی */}
             <h1 className="text-3xl leading-[1.35] font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.25rem]">
-              سلام، من{' '}
+              سلام،{' '}
               <span className="bg-gradient-to-l from-blue-700 via-blue-600 to-sky-500 bg-clip-text text-transparent dark:from-sky-300 dark:via-blue-400 dark:to-cyan-300">
                 {siteData.profile.fullName}
               </span>{' '}

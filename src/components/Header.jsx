@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { m, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, Moon, Sun, X, Sparkles, ArrowUpLeft } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { SocialIcon } from './SocialIcons';
@@ -40,14 +40,14 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         isScrolled
-          ? 'bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl shadow-sm shadow-blue-950/5 dark:shadow-blue-950/30 border-b border-slate-200/80 dark:border-slate-800/80'
-          : 'bg-white/55 dark:bg-slate-950/40 backdrop-blur-md border-b border-transparent'
+          ? 'bg-white/90 dark:bg-slate-950/90 backdrop-blur-md shadow-sm shadow-blue-950/5 dark:shadow-blue-950/30 border-b border-slate-200/80 dark:border-slate-800/80'
+          : 'bg-white/75 dark:bg-slate-950/65 border-b border-transparent'
       }`}
     >
       {/* نوار پیشرفت اسکرول در بالای هدر */}
-      <motion.div
+      <m.div
         style={{ scaleX, transformOrigin: '100% 50%' }}
         className="h-[2.5px] w-full bg-gradient-to-l from-blue-600 via-sky-500 to-cyan-400"
       />
@@ -91,19 +91,12 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'text-white'
+                    ? 'bg-gradient-to-l from-blue-600 to-sky-500 text-white shadow-sm shadow-blue-600/30'
                     : 'text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-400'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-l from-blue-600 to-sky-500 shadow-sm shadow-blue-600/30"
-                  />
-                )}
                 {item.label}
               </a>
             );
@@ -121,7 +114,7 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
-                <motion.span
+                <m.span
                   key="sun"
                   initial={{ rotate: -90, opacity: 0, scale: 0.7 }}
                   animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -129,9 +122,9 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
                   transition={{ duration: 0.2 }}
                 >
                   <Sun className="h-5 w-5 text-amber-400" />
-                </motion.span>
+                </m.span>
               ) : (
-                <motion.span
+                <m.span
                   key="moon"
                   initial={{ rotate: 90, opacity: 0, scale: 0.7 }}
                   animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -139,7 +132,7 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
                   transition={{ duration: 0.2 }}
                 >
                   <Moon className="h-5 w-5 text-blue-600" />
-                </motion.span>
+                </m.span>
               )}
             </AnimatePresence>
           </button>
@@ -171,12 +164,12 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
       {/* منوی کشویی موبایل */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/95 md:hidden"
+            className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/95 md:hidden"
           >
             <div className="space-y-1 px-4 py-4">
               {siteData.navigation.map((item) => {
@@ -222,7 +215,7 @@ export function Header({ isDark, onToggleTheme, activeSection, onSocialClick }) 
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowDown, Cpu, FolderGit2, Sparkles } from 'lucide-react';
-import profileImage from '../assets/profile.jpg';
+import profileImage from '../assets/profile.webp';
 import { siteData } from '../data/siteData';
 import { NeuralBackground } from './NeuralBackground';
 import { SocialIcon } from './SocialIcons';
@@ -17,28 +17,28 @@ export function Hero({ isDark, onSocialClick }) {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-white pt-24 pb-16 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900/80 sm:pt-28 sm:pb-24"
     >
-      {/* پس‌زمینه شبکه عصبی و افکت نور ملایم آبی */}
+      {/* پس‌زمینه شبکه عصبی و افکت نور ملایم آبی (با گرادیانت بهینه بدون فیلتر سنگین blur) */}
       <NeuralBackground isDark={isDark} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-500/15 via-sky-400/15 to-cyan-300/10 blur-3xl dark:from-blue-600/20 dark:via-sky-500/15 dark:to-indigo-600/10"
+        className="pointer-events-none absolute -top-28 left-1/2 -z-0 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.18)_0%,rgba(56,189,248,0.10)_45%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.22)_0%,rgba(56,189,248,0.12)_45%,transparent_72%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* ستون متن معرفی (سمت راست در چیدمان RTL) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
             className="text-center lg:col-span-7 lg:text-right"
           >
             {/* نشانگر تخصصی */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.45 }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-blue-200/80 bg-white/90 px-4 py-2 text-xs font-semibold text-blue-700 shadow-sm shadow-blue-600/10 backdrop-blur-md dark:border-sky-500/30 dark:bg-slate-900/80 dark:text-sky-300 sm:text-sm"
+              transition={{ delay: 0.08, duration: 0.4 }}
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-blue-200/80 bg-white/95 px-4 py-2 text-xs font-semibold text-blue-700 shadow-sm shadow-blue-600/10 dark:border-sky-500/30 dark:bg-slate-900/90 dark:text-sky-300 sm:text-sm"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75 dark:bg-sky-400" />
@@ -49,7 +49,7 @@ export function Hero({ isDark, onSocialClick }) {
               <span className="font-sans text-xs tracking-wide opacity-85" dir="ltr">
                 {siteData.profile.englishTitle}
               </span>
-            </motion.div>
+            </m.div>
 
             {/* تیتر اصلی */}
             <h1 className="text-3xl leading-[1.35] font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.25rem]">
@@ -69,7 +69,7 @@ export function Hero({ isDark, onSocialClick }) {
               {siteData.profile.heroHighlights.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-300 sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs dark:border-slate-800 dark:bg-slate-900/85 dark:text-slate-300 sm:text-sm"
                 >
                   <Cpu className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
                   {item}
@@ -105,7 +105,7 @@ export function Hero({ isDark, onSocialClick }) {
               </span>
               <div className="flex items-center gap-2.5">
                 {siteData.socials.map((social) => (
-                  <motion.button
+                  <m.button
                     key={social.id}
                     type="button"
                     whileHover={{ y: -3, scale: 1.05 }}
@@ -113,29 +113,27 @@ export function Hero({ isDark, onSocialClick }) {
                     onClick={() => onSocialClick(social)}
                     aria-label={social.name}
                     title={social.url ? social.name : `${social.name} (لینک به‌زودی اضافه می‌شود)`}
-                    className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-white/90 text-slate-600 shadow-xs backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 ${social.accentClass}`}
+                    className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-white/95 text-slate-600 shadow-xs transition-colors dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 ${social.accentClass}`}
                   >
                     <SocialIcon id={social.id} className="h-5 w-5" />
-                  </motion.button>
+                  </m.button>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* ستون تصویر پروفایل (سمت چپ در چیدمان RTL) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+            transition={{ duration: 0.6, delay: 0.12, ease: 'easeOut' }}
             className="flex justify-center lg:col-span-5 lg:justify-end"
           >
             <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
-              {/* هاله نورانی متحرک پشت تصویر */}
-              <motion.div
-                animate={{ scale: [1, 1.05, 1], opacity: [0.55, 0.8, 0.55] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              {/* هاله نورانی بهینه پشت تصویر (بدون انیمیشن بی‌نهایت روی blur) */}
+              <div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-[2.25rem] bg-gradient-to-tr from-blue-600/25 via-sky-400/20 to-cyan-300/25 blur-2xl dark:from-blue-600/30 dark:via-sky-500/20 dark:to-indigo-500/25"
+                className="pointer-events-none absolute -inset-8 rounded-[2.5rem] bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.22)_0%,rgba(56,189,248,0.14)_45%,transparent_72%)] dark:bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.28)_0%,rgba(56,189,248,0.16)_45%,transparent_72%)]"
               />
 
               {/* قاب دکوراتیو پس‌زمینه */}
@@ -150,8 +148,11 @@ export function Hero({ isDark, onSocialClick }) {
                   <img
                     src={profileImage}
                     alt={siteData.profile.fullName}
+                    width={720}
+                    height={960}
                     loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
@@ -172,7 +173,7 @@ export function Hero({ isDark, onSocialClick }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

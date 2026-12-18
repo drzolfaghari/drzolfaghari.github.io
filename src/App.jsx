@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { MotionConfig, LazyMotion, domAnimation, AnimatePresence, m } from 'framer-motion';
 import { Info } from 'lucide-react';
 import { siteData } from './data/siteData';
 import { fetchProjects, isSafeHttpUrl } from './services/api';
@@ -106,43 +106,45 @@ export default function App() {
   );
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
-        <Header
-          isDark={isDark}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
-          activeSection={activeSection}
-          onSocialClick={handleSocialClick}
-        />
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+          <Header
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((prev) => !prev)}
+            activeSection={activeSection}
+            onSocialClick={handleSocialClick}
+          />
 
-        <main>
-          <Hero isDark={isDark} onSocialClick={handleSocialClick} />
-          <About />
-          <Projects projects={projects} onNotify={showToast} />
-          <Contact onSocialClick={handleSocialClick} />
-        </main>
+          <main>
+            <Hero isDark={isDark} onSocialClick={handleSocialClick} />
+            <About />
+            <Projects projects={projects} onNotify={showToast} />
+            <Contact onSocialClick={handleSocialClick} />
+          </main>
 
-        <Footer onSocialClick={handleSocialClick} />
+          <Footer onSocialClick={handleSocialClick} />
 
-        {/* اعلان شناور (Toast) برای لینک‌هایی که هنوز ثبت نشده‌اند */}
-        <AnimatePresence>
-          {toast && (
-            <motion.div
-              role="status"
-              aria-live="polite"
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.95 }}
-              className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-blue-200/80 bg-white/95 px-4 py-3.5 text-xs font-semibold text-slate-800 shadow-xl shadow-blue-950/15 backdrop-blur-lg dark:border-sky-500/30 dark:bg-slate-900/95 dark:text-slate-100 sm:text-sm"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-sky-500/15 dark:text-sky-400">
-                <Info className="h-4 w-4" />
-              </div>
-              <span>{toast}</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </MotionConfig>
+          {/* اعلان شناور (Toast) برای لینک‌هایی که هنوز ثبت نشده‌اند */}
+          <AnimatePresence>
+            {toast && (
+              <m.div
+                role="status"
+                aria-live="polite"
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.95 }}
+                className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-blue-200/80 bg-white/95 px-4 py-3.5 text-xs font-semibold text-slate-800 shadow-xl shadow-blue-950/15 backdrop-blur-md dark:border-sky-500/30 dark:bg-slate-900/95 dark:text-slate-100 sm:text-sm"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-sky-500/15 dark:text-sky-400">
+                  <Info className="h-4 w-4" />
+                </div>
+                <span>{toast}</span>
+              </m.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

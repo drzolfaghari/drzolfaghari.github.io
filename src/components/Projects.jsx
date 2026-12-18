@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   FolderGit2,
   ExternalLink,
@@ -51,7 +51,7 @@ export function Projects({ projects, onNotify }) {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* هدر بخش پروژه‌ها */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -68,7 +68,7 @@ export function Projects({ projects, onNotify }) {
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
             منتخبی از پروژه‌های تخصصی طراحی و پیاده‌سازی‌شده در حوزه‌های هوش مصنوعی، یادگیری عمیق، پردازش صوت و پردازش زبان طبیعی.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* فیلتر دسته‌بندی پروژه‌ها */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
@@ -92,16 +92,15 @@ export function Projects({ projects, onNotify }) {
         </div>
 
         {/* گرید کارت‌های پروژه */}
-        <motion.div layout className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <motion.article
+              <m.article
                 key={project.id}
-                layout
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm shadow-blue-950/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-600/10 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-sky-500/40 dark:hover:shadow-blue-950/50"
               >
                 {/* بخش بصری بالای کارت */}
@@ -115,6 +114,8 @@ export function Projects({ projects, onNotify }) {
                       <img
                         src={project.image}
                         alt={project.title}
+                        width={800}
+                        height={450}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -138,7 +139,7 @@ export function Projects({ projects, onNotify }) {
 
                   {/* برچسب دسته‌بندی */}
                   <div className="absolute inset-x-4 top-4 flex items-center justify-start gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-blue-700 backdrop-blur-md dark:bg-slate-950/80 dark:text-sky-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-blue-700 shadow-xs dark:bg-slate-950/90 dark:text-sky-300">
                       <Tag className="h-3 w-3" />
                       {project.category}
                     </span>
@@ -200,23 +201,23 @@ export function Projects({ projects, onNotify }) {
                     )}
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       {/* پنجره مودال مشاهده جزئیات کامل یک پروژه */}
       <AnimatePresence>
         {activeProject && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveProject(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
           >
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
@@ -237,6 +238,9 @@ export function Projects({ projects, onNotify }) {
                     <img
                       src={activeProject.image}
                       alt={activeProject.title}
+                      width={800}
+                      height={450}
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                     <div
@@ -310,8 +314,8 @@ export function Projects({ projects, onNotify }) {
                   </div>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

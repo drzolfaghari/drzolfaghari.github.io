@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Send, MessageSquare, ArrowUpLeft, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { SocialIcon } from './SocialIcons';
@@ -67,7 +67,7 @@ export function Contact({ onSocialClick }) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* عنوان بخش */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -84,11 +84,11 @@ export function Contact({ onSocialClick }) {
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400 sm:text-base">
             برای همکاری در پروژه‌های هوش مصنوعی، مشاوره فنی یا گفتگو می‌توانید از طریق شبکه‌های اجتماعی یا فرم زیر در ارتباط باشید.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* کارت‌های شبکه‌های اجتماعی */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -97,7 +97,7 @@ export function Contact({ onSocialClick }) {
           >
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {siteData.socials.map((social) => (
-                <motion.button
+                <m.button
                   key={social.id}
                   type="button"
                   whileHover={{ x: -4 }}
@@ -121,7 +121,7 @@ export function Contact({ onSocialClick }) {
                     </div>
                   </div>
                   <ArrowUpLeft className="h-5 w-5 text-slate-400 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600 dark:group-hover:text-sky-400" />
-                </motion.button>
+                </m.button>
               ))}
             </div>
 
@@ -133,10 +133,10 @@ export function Contact({ onSocialClick }) {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* فرم ارسال پیام (آماده اتصال به بک‌اند) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -256,7 +256,7 @@ export function Contact({ onSocialClick }) {
                 <span>{status.type === 'loading' ? 'در حال ارسال...' : 'ارسال پیام'}</span>
               </button>
             </form>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

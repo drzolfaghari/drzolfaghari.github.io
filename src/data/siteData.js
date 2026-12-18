@@ -1,6 +1,6 @@
-import projectVoiceImg from '../assets/project-voice.jpg';
-import projectMriImg from '../assets/project-mri.jpg';
-import projectSentimentImg from '../assets/project-sentiment.jpg';
+import projectVoiceImg from '../assets/project-voice.webp';
+import projectMriImg from '../assets/project-mri.webp';
+import projectSentimentImg from '../assets/project-sentiment.webp';
 
 /**
  * تنظیمات و داده‌های مرکزی وب‌سایت شخصی مهندس علی اصغر ذوالفقاری

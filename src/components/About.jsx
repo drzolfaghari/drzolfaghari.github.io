@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { User, FileText, BadgeCheck } from 'lucide-react';
-import profileImage from '../assets/profile.jpg';
+import profileImage from '../assets/profile.webp';
 import { siteData } from '../data/siteData';
 
 export function About() {
@@ -20,7 +20,7 @@ export function About() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* عنوان بخش */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -37,11 +37,11 @@ export function About() {
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400 sm:text-base">
             {sectionSubtitle}
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* باکس اصلی متن «درباره من» */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -88,10 +88,10 @@ export function About() {
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* کارت اطلاعات خلاصه و هویت تخصصی */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -103,7 +103,10 @@ export function About() {
                 <img
                   src={profileImage}
                   alt={siteData.profile.fullName}
+                  width={64}
+                  height={64}
                   loading="lazy"
+                  decoding="async"
                   className="h-16 w-16 rounded-2xl border-2 border-blue-100 object-cover object-top shadow-sm dark:border-sky-500/30"
                 />
                 <div>
@@ -135,7 +138,7 @@ export function About() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
